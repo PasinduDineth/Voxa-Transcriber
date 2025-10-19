@@ -6,6 +6,7 @@ openai-whisper>=20231117
 ffmpeg-python>=0.2.0
 torch>=2.0.0
 numpy>=1.24.0
+Pillow>=9.0.0
 
 # PyInstaller for creating standalone executable
 pyinstaller>=5.13.0

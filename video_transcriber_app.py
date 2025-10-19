@@ -9,19 +9,20 @@ import threading
 import os
 import sys
 from pathlib import Path
+from PIL import Image, ImageTk
 from transcription_engine import TranscriptionEngine
 
 
 class VideoTranscriberApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("Video Transcriber - AI Speech to Text")
+        self.root.title("Voxa Transcriber - AI Speech to Text")
         self.root.geometry("800x600")
         self.root.resizable(True, True)
         
         # Set app icon if available
         try:
-            icon_path = self.resource_path("icon.ico")
+            icon_path = self.resource_path("voxa.ico")
             if os.path.exists(icon_path):
                 self.root.iconbitmap(icon_path)
         except:
@@ -72,13 +73,34 @@ class VideoTranscriberApp:
         main_frame.columnconfigure(0, weight=1)
         main_frame.rowconfigure(4, weight=1)
         
-        # Title
+        # Logo and Title
+        logo_frame = ttk.Frame(main_frame)
+        logo_frame.grid(row=0, column=0, pady=(0, 20))
+        
+        try:
+            # Load and display Voxa logo
+            logo_path = self.resource_path("voxa_logo.png")
+            if os.path.exists(logo_path):
+                logo_image = Image.open(logo_path)
+                # Resize logo to reasonable size (adjust height as needed)
+                logo_height = 60
+                aspect_ratio = logo_image.width / logo_image.height
+                logo_width = int(logo_height * aspect_ratio)
+                logo_image = logo_image.resize((logo_width, logo_height), Image.LANCZOS)
+                self.logo_photo = ImageTk.PhotoImage(logo_image)
+                
+                logo_label = ttk.Label(logo_frame, image=self.logo_photo)
+                logo_label.grid(row=0, column=0, padx=(0, 10))
+        except Exception as e:
+            print(f"Could not load logo: {e}")
+        
+        # Title text next to logo
         title_label = ttk.Label(
-            main_frame, 
-            text="🎬 Video Transcriber", 
+            logo_frame, 
+            text="Transcriber", 
             font=("Segoe UI", 20, "bold")
         )
-        title_label.grid(row=0, column=0, pady=(0, 20))
+        title_label.grid(row=0, column=1)
         
         # File selection frame
         file_frame = ttk.LabelFrame(main_frame, text="Select Video File", padding="10")

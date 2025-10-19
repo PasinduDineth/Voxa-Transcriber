@@ -1,8 +1,8 @@
-# Build Script for Video Transcriber Desktop App
+# Build Script for Voxa Transcriber Desktop App
 # This script builds a standalone Windows executable with bundled Whisper models
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "Video Transcriber - Build Script" -ForegroundColor Cyan
+Write-Host "Voxa Transcriber - Build Script" -ForegroundColor Cyan
 Write-Host "With Bundled Whisper Models" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
@@ -94,11 +94,11 @@ Write-Host "Build completed successfully!" -ForegroundColor Green
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 Write-Host "The executable is located at:" -ForegroundColor Yellow
-Write-Host "  dist\VideoTranscriber\VideoTranscriber.exe" -ForegroundColor White
+Write-Host "  dist\VoxaTranscriber\VoxaTranscriber.exe" -ForegroundColor White
 Write-Host ""
 
 # Check bundled size
-$distFolder = "dist\VideoTranscriber"
+$distFolder = "dist\VoxaTranscriber"
 if (Test-Path $distFolder) {
     $folderSize = (Get-ChildItem $distFolder -Recurse | Measure-Object -Property Length -Sum).Sum / 1GB
     Write-Host "Package size: $([math]::Round($folderSize, 2)) GB" -ForegroundColor Cyan
@@ -109,5 +109,5 @@ Write-Host "IMPORTANT:" -ForegroundColor Yellow
 Write-Host "- All Whisper models are bundled in the executable" -ForegroundColor White
 Write-Host "- No internet connection needed for transcription" -ForegroundColor White
 Write-Host "- Users can select model quality in the app" -ForegroundColor White
-Write-Host "- Distribute the entire 'dist\VideoTranscriber' folder" -ForegroundColor White
+Write-Host "- Distribute the entire 'dist\VoxaTranscriber' folder" -ForegroundColor White
 Write-Host ""
