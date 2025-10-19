@@ -1,0 +1,14 @@
+# Video Transcriber Desktop App - Requirements
+# Python 3.8+ required
+
+# Core dependencies
+openai-whisper>=20231117
+ffmpeg-python>=0.2.0
+torch>=2.0.0
+numpy>=1.24.0
+
+# PyInstaller for creating standalone executable
+pyinstaller>=5.13.0
+
+# Optional: Faster Whisper inference
+# transformers>=4.30.0
