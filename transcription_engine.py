@@ -19,6 +19,12 @@ class TranscriptionEngine:
     
     def _get_bundled_models_dir(self):
         """Get the directory where bundled models are stored"""
+        # First check local models directory
+        script_dir = Path(__file__).parent
+        local_models_dir = script_dir / "models"
+        if local_models_dir.exists():
+            return local_models_dir
+            
         if getattr(sys, 'frozen', False):
             # Running as compiled executable
             base_path = Path(sys._MEIPASS)
@@ -26,15 +32,20 @@ class TranscriptionEngine:
             if models_dir.exists():
                 return models_dir
         
-        # Running in development or models not bundled
-        # Use default cache directory
+        # Fallback to default cache directory
         return Path.home() / ".cache" / "whisper"
     
     def _get_model_path(self, model_name):
         """Get the path to a specific model file"""
         model_file = f"{model_name}.pt"
         
-        # Check bundled models first
+        # Check local models directory first
+        script_dir = Path(__file__).parent
+        local_path = script_dir / "models" / model_file
+        if local_path.exists():
+            return str(local_path)
+        
+        # Check bundled models (for compiled version)
         bundled_path = self.bundled_models_dir / model_file
         if bundled_path.exists():
             return str(bundled_path)

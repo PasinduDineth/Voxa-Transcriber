@@ -22,8 +22,9 @@ def download_models():
     print("=" * 60)
     print("")
     
-    # Get the models directory
-    models_dir = Path.home() / ".cache" / "whisper"
+    # Get the models directory (local project folder)
+    script_dir = Path(__file__).parent
+    models_dir = script_dir / "models"
     models_dir.mkdir(parents=True, exist_ok=True)
     
     print(f"Models will be downloaded to: {models_dir}")
